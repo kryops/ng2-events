@@ -1,4 +1,4 @@
-import { Inject, Injectable, DOCUMENT } from '@angular/core';
+import { Injectable, DOCUMENT, inject } from '@angular/core';
 
 import { MyEventManagerPlugin } from './event-manager-plugin';
 
@@ -35,7 +35,9 @@ function getNativeEventNames(eventName: string): string[] {
  */
 @Injectable()
 export class TouchEventPlugin extends MyEventManagerPlugin {
-  constructor(@Inject(DOCUMENT) doc: Document) {
+  constructor() {
+    const doc = inject<Document>(DOCUMENT);
+
     super(doc);
   }
 

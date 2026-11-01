@@ -5,6 +5,7 @@ import {
   Input,
   NgZone,
   OnDestroy,
+  inject,
 } from '@angular/core';
 import { Subject } from 'rxjs';
 
@@ -41,6 +42,10 @@ import { Subject } from 'rxjs';
   standalone: true,
 })
 export class ObserveEventDirective implements OnDestroy {
+  private elm = inject(ElementRef);
+  private renderer = inject(Renderer2);
+  private zone = inject(NgZone);
+
   @Input({ alias: 'ev-observe', required: true }) observe!: Subject<Event>;
   @Input({ alias: 'ev-events', required: true }) set events(
     e: string | string[],
@@ -55,12 +60,6 @@ export class ObserveEventDirective implements OnDestroy {
   }
 
   private listeners: (() => void)[] = [];
-
-  constructor(
-    private elm: ElementRef,
-    private renderer: Renderer2,
-    private zone: NgZone,
-  ) {}
 
   ngOnDestroy(): void {
     this.unregisterAll();

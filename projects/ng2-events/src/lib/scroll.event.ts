@@ -1,10 +1,10 @@
-import { Injectable, Inject, InjectionToken, DOCUMENT } from '@angular/core';
+import { Injectable, InjectionToken, DOCUMENT, inject } from '@angular/core';
 
 import { MyEventManagerPlugin } from './event-manager-plugin';
 import { Subject } from 'rxjs';
 import { auditTime } from 'rxjs/operators';
 
-export const SCROLL_EVENT_TIME = new InjectionToken('ScrollEventTime');
+export const SCROLL_EVENT_TIME = new InjectionToken<number>('ScrollEventTime');
 
 /**
  * Detects when an element is scrolled into or out of the viewport
@@ -26,10 +26,10 @@ export class ScrollEventPlugin extends MyEventManagerPlugin {
 
   private subject = new Subject<void>();
 
-  constructor(
-    @Inject(DOCUMENT) doc: Document,
-    @Inject(SCROLL_EVENT_TIME) time: number,
-  ) {
+  constructor() {
+    const doc = inject<Document>(DOCUMENT);
+    const time = inject(SCROLL_EVENT_TIME);
+
     super(doc);
 
     this.subject.pipe(auditTime(time)).subscribe(() => {

@@ -1,4 +1,11 @@
-import { Component, DoCheck, NgZone, OnInit } from '@angular/core';
+import {
+  Component,
+  DoCheck,
+  NgZone,
+  OnInit,
+  ChangeDetectionStrategy,
+  inject,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ConditionEventDirective, ObserveEventDirective } from 'ng2-events';
 import { Subject, throttleTime } from 'rxjs';
@@ -7,10 +14,11 @@ import { Subject, throttleTime } from 'rxjs';
   selector: 'app-root',
   imports: [FormsModule, ConditionEventDirective, ObserveEventDirective],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.css',
 })
 export class AppComponent implements OnInit, DoCheck {
-  constructor(private zone: NgZone) {}
+  private zone = inject(NgZone);
 
   changeDetection = 0;
   events: string[] = [];

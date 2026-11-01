@@ -7,6 +7,7 @@ import {
   Output,
   OnChanges,
   OnDestroy,
+  inject,
 } from '@angular/core';
 
 /**
@@ -27,17 +28,15 @@ import {
   standalone: true,
 })
 export class ConditionEventDirective implements OnChanges, OnDestroy {
+  private elm = inject(ElementRef);
+  private renderer = inject(Renderer2);
+
   @Input({ alias: 'ev-condition', required: true }) condition!: boolean;
   @Input({ alias: 'ev-events', required: true }) events!: string | string[];
 
   @Output('ev-fire') fire = new EventEmitter();
 
   private listeners: (() => void)[] = [];
-
-  constructor(
-    private elm: ElementRef,
-    private renderer: Renderer2,
-  ) {}
 
   ngOnChanges(): void {
     this.unregisterAll();

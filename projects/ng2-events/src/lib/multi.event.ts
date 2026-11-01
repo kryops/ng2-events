@@ -1,4 +1,4 @@
-import { Inject, Injectable, DOCUMENT } from '@angular/core';
+import { Injectable, DOCUMENT, inject } from '@angular/core';
 
 import { MyEventManagerPlugin } from './event-manager-plugin';
 
@@ -12,7 +12,9 @@ import { MyEventManagerPlugin } from './event-manager-plugin';
  */
 @Injectable()
 export class MultiEventPlugin extends MyEventManagerPlugin {
-  constructor(@Inject(DOCUMENT) doc: Document) {
+  constructor() {
+    const doc = inject<Document>(DOCUMENT);
+
     super(doc);
   }
 
