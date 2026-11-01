@@ -1,6 +1,6 @@
 # Changelog
 
-## v7.0.0-rc.1
+## v7.0.0 (2026-11-01)
 
 - **[BREAKING]** Requires Angular 20
 - Updated to Angular 22 internally
