@@ -42,5 +42,22 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.52.0"
   },
-  "packageManager": "yarn@4.12.0"
+  "dependenciesMeta": {
+    "@parcel/watcher": {
+      "built": true
+    },
+    "esbuild": {
+      "built": true
+    },
+    "less": {
+      "built": true
+    },
+    "lmdb": {
+      "built": true
+    },
+    "msgpackr-extract": {
+      "built": true
+    }
+  },
+  "packageManager": "yarn@4.18.1"
 }
